@@ -11,10 +11,7 @@ Welcome to the blog wiki!
   492.973 us :  │  │  ├─(1) path_openat
     6.020 us :  │  │  │  ├▶(1) get_empty_filp
 *   0.242 us :  │  │  │  ├─(1) path_init
-    2.610 us :  │  │  │  ├▶(1) link_path_walk
-    1.704 us :  │  │  │  ├▶(1) complete_walk
-    2.037 us :  │  │  │  ├▶(1) mnt_want_write
-    0.936 us :  │  │  │  ├▶(1) down_write
+...skipping...
 *   0.796 us :  │  │  │  ├▶(1) d_lookup
 *   5.020 us :  │  │  │  ├▶(1) d_alloc_parallel
 ...skipping...
@@ -27,9 +24,7 @@ Welcome to the blog wiki!
 *   1.330 us :  │  │  │  ├▶(1) dput
     2.158 us :  │  │  │  ├▶(1) may_open
 *  20.193 us :  │  │  │  ├▶(1) vfs_open
-    0.306 us :  │  │  │  ├─(1) open_check_o_direct
-    1.046 us :  │  │  │  ├▶(1) ima_file_check
-    0.837 us :  │  │  │  ├▶(1) mnt_drop_write
+...skipping...
     2.482 us :  │  │  │  └▶(1) terminate_walk
     0.210 us :  │  │  └─(1) restore_nameidata
     0.199 us :  │  ├─(1) __fsnotify_parent
