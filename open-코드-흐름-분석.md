@@ -11,10 +11,10 @@ Welcome to the blog wiki!
   492.973 us :  │  │  ├─(1) path_openat
     6.020 us :  │  │  │  ├▶(1) get_empty_filp
 *   0.242 us :  │  │  │  ├─(1) path_init
-...skipping...
+    ...skipping...
 *   0.796 us :  │  │  │  ├▶(1) d_lookup
 *   5.020 us :  │  │  │  ├▶(1) d_alloc_parallel
-...skipping...
+    ...skipping...
     7.731 us :  │  │  │  ├▶(1) inode_permission
     0.206 us :  │  │  │  ├─(1) security_inode_create
 *  26.516 us :  │  │  │  ├▶(1) ext4_lookup
@@ -24,7 +24,7 @@ Welcome to the blog wiki!
 *   1.330 us :  │  │  │  ├▶(1) dput
     2.158 us :  │  │  │  ├▶(1) may_open
 *  20.193 us :  │  │  │  ├▶(1) vfs_open
-...skipping...
+    ...skipping...
     2.482 us :  │  │  │  └▶(1) terminate_walk
     0.210 us :  │  │  └─(1) restore_nameidata
     0.199 us :  │  ├─(1) __fsnotify_parent
