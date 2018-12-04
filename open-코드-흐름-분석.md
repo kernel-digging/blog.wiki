@@ -1,4 +1,7 @@
-Welcome to the blog wiki!
+## Open코드 흐름 분석
+
+<details><summary>소스코드 보기</summary>
+<p>
 
 ```bash
   707.558 us : (1) echo-sync
@@ -33,5 +36,6 @@ Welcome to the blog wiki!
     0.598 us :  │  └▶(1) putname
              :  │
    14.361 us :  ├─(1) fwrite
-
 ```
+</p>
+</details>
