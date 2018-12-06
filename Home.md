@@ -6,6 +6,8 @@ FS 관련 커널을 분석하는 위키입니다 :smile:
 
 ```
 aio_read(), write() -> iov_iter() 로 변경됨. (아마 4.1버전)
+adress_space  page_tree???? ->????    struct xarray       i_pages;
+
 ```
 
 #### 목차
