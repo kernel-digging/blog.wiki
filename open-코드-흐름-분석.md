@@ -42,7 +42,7 @@
 
 
 
-<details><summary> fopen 소스코드 보기</summary>
+<details><summary> fwrite 소스코드 보기</summary>
 <p>
 
 ```bash
@@ -109,51 +109,31 @@
    15.712 us :  │  │  │  │  │  │ (1) __block_commit_write.isra.31
    15.168 us :  │  │  │  │  │  │ (1) mark_buffer_dirty
     0.201 us :  │  │  │  │  │  │  ├─(1) lock_page_memcg
-             :  │  │  │  │  │  │  │
     0.218 us :  │  │  │  │  │  │  ├─(1) page_mapping
-             :  │  │  │  │  │  │  │
     9.169 us :  │  │  │  │  │  │  ├─(1) __set_page_dirty
-             :  │  │  │  │  │  │  │
     0.433 us :  │  │  │  │  │  │  ├─(1) unlock_page_memcg
-             :  │  │  │  │  │  │  │
     3.427 us :  │  │  │  │  │  │  └─(1) __mark_inode_dirty
     1.144 us :  │  │  │  │  │  │     ├─(1) locked_inode_to_wb_and_lock_list
-             :  │  │  │  │  │  │     │
     0.348 us :  │  │  │  │  │  │     └─(1) inode_io_list_move_locked
              :  │  │  │  │  │  │
     0.198 us :  │  │  │  │  │  ├─(1) unlock_page
-             :  │  │  │  │  │  │
    33.491 us :  │  │  │  │  │  └─(1) __mark_inode_dirty
    32.408 us :  │  │  │  │  │    (1) ext4_dirty_inode
    28.305 us :  │  │  │  │  │    (1) ext4_mark_inode_dirty
     0.579 us :  │  │  │  │  │     ├─(1) _cond_resched
-             :  │  │  │  │  │     │
     9.756 us :  │  │  │  │  │     ├─(1) ext4_reserve_inode_write
     6.375 us :  │  │  │  │  │     │ (1) __ext4_get_inode_loc
     0.207 us :  │  │  │  │  │     │  ├─(1) ext4_get_group_desc
-             :  │  │  │  │  │     │  │
     0.202 us :  │  │  │  │  │     │  ├─(1) ext4_inode_table
-             :  │  │  │  │  │     │  │
     1.816 us :  │  │  │  │  │     │  └─(1) __getblk_gfp
-    0.651 us :  │  │  │  │  │     │     ├─(1) __find_get_block
-    0.208 us :  │  │  │  │  │     │     │ (1) mark_page_accessed
-             :  │  │  │  │  │     │     │
-    0.582 us :  │  │  │  │  │     │     └─(1) _cond_resched
-             :  │  │  │  │  │     │
+   17.074 us :  │  │  │  │  │     └─(1) ext4_mark_iloc_dirty
     0.577 us :  │  │  │  │  ├─(1) _cond_resched
-             :  │  │  │  │  │
     0.250 us :  │  │  │  │  └─(1) balance_dirty_pages_ratelimited
-             :  │  │  │  │
     0.194 us :  │  │  │  └─(1) up_write
-             :  │  │  │
     0.226 us :  │  │  ├─(1) __fsnotify_parent
-             :  │  │  │
     0.208 us :  │  │  ├─(1) fsnotify
-             :  │  │  │
     0.208 us :  │  │  └─(1) __sb_end_write
-             :  │  │
     8.277 us :  │  ├─(1) sys_close
-
 ```
 </p>
 </details>
