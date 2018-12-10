@@ -10,6 +10,13 @@ adress_space  page_tree???? ->????    struct xarray       i_pages;
 
 ```
 
+#### 추가해야할 함수
+
+```
+iov_iter_copy_from_user_atomic
+```
+
+
 #### 목차
 
 [[open 코드 흐름 분석]]  
