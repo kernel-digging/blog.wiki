@@ -2,15 +2,30 @@
 
 
 <details><summary>stuff 1</summary><p>
-
-a
+```bash
+  707.558 us : (1) echo-sync
+  504.836 us :  ├─(1) fopen
+  503.065 us :  │ (1) sys_openat
+* 502.658 us :  │ (1) **do_sys_open**
+    4.364 us :  │  ├▶(1) getname
+    1.369 us :  │  ├▶(1) get_unused_fd_flags
+* 493.796 us :  │  ├─(1) **do_filp_open**
+  301.223 us :  │  │  ├─(1) **path_openat**
+    4.098 us :  │  │  │  ├▶(1) alloc_empty_file       // fetch empty file??
+*   0.801 us :  │  │  │  ├▶(1) **path_init**          // nd->path, inode (upper dir)
+             :  │  │  │  │
+*   8.984 us :  │  │  │  ├▶(1) link_path_walk.part.43
+             :  │  │  │  │
+  284.630 us :  │  │  │  ├▶(1) do_last
+             :  │  │  │  │
+    1.676 us :  │  │  │  └▶(1) terminate_walk
 
 <details><summary>stuff 2</summary><p>
 
 Collapsible until here.
 </p></details>
 
-b
+```
 </p></details>
 
 
