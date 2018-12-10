@@ -13,6 +13,8 @@ adress_space  page_tree???? ->????    struct xarray       i_pages;
 #### 추가해야할 함수
 
 ```
+do_last
+lookup_open
 iov_iter_copy_from_user_atomic
 ```
 
