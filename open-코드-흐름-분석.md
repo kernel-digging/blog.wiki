@@ -2,7 +2,6 @@
 
 
 <details><summary>stuff 1</summary><p>
-
 ```bash
   707.558 us : (1) echo-sync
   504.836 us :  ├─(1) fopen
@@ -20,7 +19,15 @@
   284.630 us :  │  │  │  ├▶(1) do_last
              :  │  │  │  │
     1.676 us :  │  │  │  └▶(1) terminate_walk
+    0.210 us :  │  │  └─(1) restore_nameidata
+    0.199 us :  │  ├─(1) __fsnotify_parent
+    0.201 us :  │  ├─(1) fsnotify
+*   0.628 us :  │  ├▶(1) **fd_install**
+    0.598 us :  │  └▶(1) putname
+             :  │
+   14.361 us :  ├─(1) fwrite
 ```
+
 
 <details><summary>stuff 2</summary><p>
 
