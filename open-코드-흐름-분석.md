@@ -1,25 +1,16 @@
 ## Open코드 흐름 분석
 
 
-<details><summary>stuff with *mark* **down**</summary><p>
+<details><summary>stuff 1</summary><p>
 
-## _formatted_ **heading** with [a](link)
+a
 
-<details><summary>stuff with *mark* **down**</summary><p>
-
-## _formatted_ **heading** with [a](link)
-
----
-{{standard 3-backtick code block omitted from here due to escaping issues}}
----
+<details><summary>stuff 2</summary><p>
 
 Collapsible until here.
 </p></details>
----
-{{standard 3-backtick code block omitted from here due to escaping issues}}
----
 
-Collapsible until here.
+b
 </p></details>
 
 
