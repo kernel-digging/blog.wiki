@@ -140,19 +140,19 @@ no_open:
 
 3-3. terminate_walk
 
-namei -> 경로 이름 조회 (pathname lookup) 매커니즘
+namei -> 경로 이름 조회 (pathname lookup) 매커니즘  
 
-[nameidata] nd->[filename]name
-            nd->[int]dfd (parent dir - file descriptor)
-[filename] filename->[char]name
-[file]  file.[path]f_path
-        file->[inode]f_inode
-[path]  path->dentry
-[dentry] dentry->inode
-[inode] 
-[current] current->[fs_struct]fs
-[fs_struct] fs->[path]root,pwd
-
+[nameidata] nd->[filename]name  
+            nd->[int]dfd (parent dir - file descriptor)  
+[filename] filename->[char]name  
+[file]  file.[path]f_path  
+        file->[inode]f_inode  
+[path]  path->dentry  
+[dentry] dentry->inode  
+[inode]   
+[current] current->[fs_struct]fs  
+[fs_struct] fs->[path]root,pwd  
+  
 dcache - directory-entry (= dentry)의 cache
 dentry는 기본적으로 디렉터리 내의 요소들, 즉 파일 (및 하위 디렉터리의) 이름을 나타내는 것이고
 (이름 외의 파일에 대한 정보는 inode 상에 저장된다. 물론 dentry에는 주어진 이름을 통해
