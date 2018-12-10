@@ -1,13 +1,11 @@
 ## Open코드 흐름 분석
 
-<details><summary> fopen 소스코드 보기</summary>
-<p>
 
 ```bash
   707.558 us : (1) echo-sync
   504.836 us :  ├─(1) fopen
   503.065 us :  │ (1) sys_openat
-* 502.658 us :  │ (1) do_sys_open                                                      
+* 502.658 us :  │ (1) do_sys_open
     4.364 us :  │  ├▶(1) getname
     1.369 us :  │  ├▶(1) get_unused_fd_flags
 * 493.796 us :  │  ├─(1) do_filp_open
@@ -20,7 +18,7 @@
     ...skipping...
     7.731 us :  │  │  │  ├▶(1) inode_permission
     0.206 us :  │  │  │  ├─(1) security_inode_create
-*  26.516 us :  │  │  │  ├▶(1) ext4_lookup
+*  26.516 us :  │  │  │  ├▶(1) ext4_lookup           ///inode 탐색이 아닐까?
 * 394.199 us :  │  │  │  ├▶(1) ext4_create
     0.205 us :  │  │  │  ├─(1) fsnotify
     0.196 us :  │  │  │  ├─(1) up_write
@@ -32,18 +30,115 @@
     0.210 us :  │  │  └─(1) restore_nameidata
     0.199 us :  │  ├─(1) __fsnotify_parent
     0.201 us :  │  ├─(1) fsnotify
-*   0.628 us :  │  ├▶(1) fd_install                                                    
+*   0.628 us :  │  ├▶(1) fd_install
     0.598 us :  │  └▶(1) putname
              :  │
    14.361 us :  ├─(1) fwrite
 ```
-</p>
-</details>
+
+VFS Objects
+
+- super block
+파일 시스템 관련
+각각의 마운트된 파일시스템은 superblock 객체를 갖는다
+- inode (디스크상에서 상주, 메모리 로드)
+특정 파일 관련
+모든 파일은 디스크상의 inode 레코드로 표현된다
+일부는 커널 메모리에 inode 객체로 로드된다
+- dentry (커널 메모리에만) - inode 포인터 가지고 있음. parent, child 등 모두 
+디렉토리 트리 구조 관련
+디렉토리 안의 각각의 엔트리는 dentry로 표현된다
+파일경로-inode를 매핑하는 목적
+- file 
+프로세스가 소유하는 열린 파일 관련 => 실제 dentry 파일을 가리킴 
+각각의 task은 파일 핸들에 의해 열린 파일을 추적
+
+VFS memory
+kmem_cache_alloc() -slab 할당. dentry, inode 같은거
+
+
+##### (1) do_sys_oepn (dfd, char *filename, flag, mode)
+
+1. [filename] *tmp = getname(filename)
+//ref count 등등 위해
+
+2. get_unused_fd_flags
+
+3. [file] *f = **do_filp_open**(dfd, tmp, &op)
+
+4. fsnotify_open 열렸다고 알려줌. (inode에게 열렸다고 알려주는듯) ??
+5. **fd_install**
+6. putname
+
+
+##### (2) do_filp_open (dfd, filename *path, op)
+// struct [nameidata] nd;
+
+1. set_nameidata(nd, dfd, filename *name)
+현재 dfd, 파일 기준 새 namei 만들어서 current에 달아둠.
+2. [file] *filp = **path_openat**(nd, op, flags); //nd로부터 채워올 file 그릇
+
+3. restore_nameidata();
+아까 set했던거 빼기
+
+
+##### (3) path_openat (nd, op, flags)
+
+1. [file] *file = alloc_empty_file(op->open_flag, current_cred());
+// find unused file structure and return p*
+
+2. [char] *s = path_init(nd, flags);
+// 경로 탐색 nd에 path, inode 등 채워줌. 절대경로 일시도 set_root(nd)
+
+3-1. **link_path_walk**(s, nd)
+// 실제 이름 확인하는 함수. 받은 스트링 경로 이름을 탐색(walk)해서 최종 (final) dentry로 바꿈
+// 성공시 0과 nd 안에 덴트리와 mnt를 넣어 돌려줌.
+
+dentry cache : current -> fs -> root, pwd
+
+nd->last = 덴트리 여기에 넣는다는건지 ???? (nd->path.dentry가 유력해보임)
+last는 path 의 가장 마지막 컴포넌트 저장 (LAST NORM, ROOT, DOT, BIND)
+https://www.halolinux.us/kernel-reference/parent-pathname-lookup.html
+
+심볼릭 링크 or 존재하는지 확인할때(walk_component) => lookup_fast, lookup_slow 
+
+3-2. **do_last**
+
+* d_lookup
+* d_alloc_parallel
+  security_inode_create
+* ext4_lookup
+* ext4_create
+* dput
+* vfs_open
+
+3-3. terminate_walk
 
 
 
-<details><summary> fwrite 소스코드 보기</summary>
-<p>
+namei -> 경로 이름 조회 (pathname lookup) 매커니즘
+
+[nameidata] nd->name (filename)
+nd->dfd 부모 디렉토리의 file descriptor 번호가 아닐지?
+[filename] filename->name (char *name)
+[file]  file.f_path = path
+[path]  
+[inode] 
+[current] current->fs (fs_struct -> [path]root,pwd -> [dentry])
+
+dcache - directory-entry (= dentry)의 cache
+dentry는 기본적으로 디렉터리 내의 요소들, 즉 파일 (및 하위 디렉터리의) 이름을 나타내는 것이고
+(이름 외의 파일에 대한 정보는 inode 상에 저장된다. 물론 dentry에는 주어진 이름을 통해
+해당하는 inode를 알아낼 수 있도록 inode 번호를 함께 저장한다.)
+
+dcache는 부모 dentry와 파일 이름을 키로 하는 hash table로 구현되어 있으며
+시스템의 가용 메모리 크기에 따라 동적으로 크기를 조정하기 위해 LRU 리스트를 별도로 유지한다.
+
+
+##### (3) path_openat (nd, op, flags) ???
+
+
+
 
 ```bash
   707.558 us : (1) echo-sync
@@ -135,12 +230,3 @@
     0.208 us :  │  │  └─(1) __sb_end_write
     8.277 us :  │  ├─(1) sys_close
 ```
-</p>
-</details>
-
-
-
-
-
-
-
