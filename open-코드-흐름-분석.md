@@ -19,13 +19,13 @@
   284.630 us :  │  │  │  ├▶(1) do_last
              :  │  │  │  │
     1.676 us :  │  │  │  └▶(1) terminate_walk
-
-<details><summary>stuff 2</summary><p>
-
-Collapsible until here.
-</p></details>
-
 ```
+<details><summary>stuff 2</summary><p>
+```
+    1.676 us :  │  │  │  └▶(1) terminate_walk
+```
+</p></details>
+abc
 </p></details>
 
 
