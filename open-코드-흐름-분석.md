@@ -2,6 +2,7 @@
 
 
 <details><summary>stuff 1</summary><p>
+
 ```bash
   707.558 us : (1) echo-sync
   504.836 us :  ├─(1) fopen
@@ -20,10 +21,13 @@
              :  │  │  │  │
     1.676 us :  │  │  │  └▶(1) terminate_walk
 ```
+
 <details><summary>stuff 2</summary><p>
-```
+
+```bash
     1.676 us :  │  │  │  └▶(1) terminate_walk
 ```
+
 </p></details>
 abc
 </p></details>
