@@ -19,6 +19,13 @@ set_bh_page
 iov_iter_copy_from_user_atomic
 ```
 
+#### 제외할 커널 옵션?
+
+CGroup 관련?
+EXT4_ACL 
+EXT4 security 관련?
+
+(SELINUX, APPARMOR?)
 
 #### 목차
 
