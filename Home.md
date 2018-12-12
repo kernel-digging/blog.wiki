@@ -17,6 +17,8 @@ do_last
 lookup_open
 set_bh_page
 iov_iter_copy_from_user_atomic
+new_sync_write
+ext4_da_map_blocks
 ```
 
 #### 제외할 커널 옵션?
